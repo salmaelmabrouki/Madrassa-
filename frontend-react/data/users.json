@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Eleve",
+    "email": "eleve@madrassa.test",
+    "password": "password123",
+    "role": "eleve"
+  },
+  {
+    "id": 2,
+    "name": "Formateur",
+    "email": "formateur@madrassa.test",
+    "password": "password123",
+    "role": "formateur"
+  },
+  {
+    "id": 3,
+    "name": "Comptable",
+    "email": "comptable@madrassa.test",
+    "password": "password123",
+    "role": "comptable"
+  },
+  {
+    "id": 4,
+    "name": "Directeur",
+    "email": "directeur@madrassa.test",
+    "password": "password123",
+    "role": "directeur"
+  },
+  {
+    "id": 5,
+    "name": "Admin",
+    "email": "admin@madrassa.test",
+    "password": "password123",
+    "role": "admin"
+  }
+]

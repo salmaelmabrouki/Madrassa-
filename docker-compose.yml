@@ -1,0 +1,59 @@
+services:
+  react-web:
+    build:
+      context: ./frontend-react
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend-react:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - laravel-api
+
+  angular-web:
+    build:
+      context: ./frontend-angular
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend-angular:/app
+      - /app/node_modules
+
+  laravel-api:
+    build:
+      context: ./backend-laravel
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend-laravel:/var/www/html
+      - /var/www/html/vendor
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql-db
+      - DB_PORT=3306
+      - DB_DATABASE=madrassa_plus
+      - DB_USERNAME=madrassa_user
+      - DB_PASSWORD=madrassa_password
+    depends_on:
+      - mysql-db
+
+  mysql-db:
+    image: mysql:8.4
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=madrassa_plus
+      - MYSQL_USER=madrassa_user
+      - MYSQL_PASSWORD=madrassa_password
+      - MYSQL_ROOT_PASSWORD=root
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backend-laravel/database/mysql_seed.sql:/docker-entrypoint-initdb.d/001_mysql_seed.sql:ro
+
+volumes:
+  mysql-data:
